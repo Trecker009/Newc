@@ -74,16 +74,29 @@
   };
   var ICONS = {
     call: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
-    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
-    directions: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'
   };
   var ACTIONS = {
     call: { label: 'Call Now', sub: SCHOOL.phoneLabel, href: 'tel:' + SCHOOL.phone },
-    download: { label: 'Download Now', sub: 'Admission Fee Structure (PDF)', href: SCHOOL.feePdf, download: 'Pragyanam-Admission-Fee-Structure.pdf' },
-    directions: { label: 'Get Directions', sub: 'Open in Google Maps', newTab: true,
-      href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(SCHOOL.address) }
+    download: { label: 'Download Now', sub: 'Admission Fee Structure (PDF)', href: SCHOOL.feePdf, download: 'Pragyanam-Admission-Fee-Structure.pdf' }
   };
+  /* Embedded Google Map (no API key needed). Built only when shown, so it never loads otherwise. */
+  function renderMap(show) {
+    var box = popup.querySelector('[data-ty-map]');
+    box.hidden = !show;
+    if (!show) { box.innerHTML = ''; return; }
+    if (box.firstChild) return;
+    var q = encodeURIComponent(SCHOOL.address);
+    box.innerHTML =
+      '<iframe title="Map: Pragyanam School location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen ' +
+      'src="https://www.google.com/maps?q=' + q + '&z=15&output=embed"></iframe>' +
+      '<div class="pgn-popup__map-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
+      '<span></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + q + '">Directions</a></div>';
+    box.querySelector('span').textContent = SCHOOL.address.replace('Pragyanam School, ', '');
+  }
   function renderActions(list) {
+    renderMap(list.indexOf('map') !== -1);
+    list = list.filter(function (k) { return k !== 'map'; });
     var box = popup.querySelector('[data-ty-actions]');
     box.innerHTML = '';
     list.forEach(function (key, i) {
@@ -104,7 +117,7 @@
      {name}, {email}, {phone} are filled from the submitted form. */
   var QUERIES = {
     'Book School Visit': {
-      actions: ['directions', 'call'],
+      actions: ['map', 'call'],
       submit: 'Book My Visit',
       title: 'Your school visit request is in!',
       message: 'Our admissions team will call you on {phone} to confirm a date and time that suits you.'

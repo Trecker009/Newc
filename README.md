@@ -63,7 +63,7 @@ source/             raw capture: page.html, 15 original CSS files, theme JS, CTA
 
 - After any form is submitted, the popup switches to a thank-you message for the chosen query. It greets the person by first name and includes their phone or email. Edit the wording in `QUERIES` in `js/main.js`.
 - The thank-you popup shows action buttons that depend on the query:
-  - **Book School Visit:** Get Directions (Google Maps, opens in a new tab) and Call Now
+  - **Book School Visit:** an embedded Google Map of the school with the address and a Directions link, plus Call Now. The map uses the free embed (no API key needed) and only loads when this message is shown.
   - **Enquire About Fee:** Download Now, which downloads `assets/docs/admission-fee-structure.pdf`
   - **General Enquiry, Request a Callback, Enquire About Admission:** Call Now (`tel:08065745214`)
 - `assets/docs/admission-fee-structure.pdf` is a **placeholder**. pragyanam.school/fee-structure returns 404, so no official file was available. Replace it with the real PDF and keep the same file name.

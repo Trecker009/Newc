@@ -343,3 +343,12 @@ img { max-width: 100%; }
 @media (max-width: 480px) { .pgn-landing-footer__name { font-size: 22px; margin-bottom: 16px; } }
 .pgn-form .hs-button { font-family: inherit; }
 .pgn-form .hs-error-msgs label.hs-error-msg { color: var(--pgn-orange); display: block; font-size: 14px; font-weight: 500; margin: 0; }
+/* Thank-you map (School Visit) */
+.pgn-popup__map { background: #fff; border: 1px solid var(--pgn-lavender-line); border-radius: 12px; margin: 0 0 16px; overflow: hidden; text-align: left; }
+.pgn-popup__map[hidden] { display: none; }
+.pgn-popup__map iframe { background: var(--pgn-gray-200); border: 0; display: block; height: 220px; width: 100%; }
+.pgn-popup__map-foot { align-items: center; color: var(--pgn-purple); display: flex; font-size: 13px; gap: 8px; padding: 10px 14px; }
+.pgn-popup__map-foot svg { flex-shrink: 0; }
+.pgn-popup__map-foot span { color: var(--pgn-text); flex: 1; line-height: 1.4; }
+.pgn-popup__map-foot a { color: var(--pgn-purple); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 480px) { .pgn-popup__map iframe { height: 180px; } }
