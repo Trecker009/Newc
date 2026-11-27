@@ -127,7 +127,22 @@ img { max-width: 100%; }
 .pgn-popup__summary { align-items: center; background: #fff; border: 1px solid var(--pgn-lavender-line); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 0 0 24px; padding: 14px 18px; text-align: left; }
 .pgn-popup__summary span { color: var(--pgn-gray-600); font-size: 13px; }
 .pgn-popup__summary strong { color: var(--pgn-purple); font-size: 15px; }
-.pgn-popup__done { border: 0; cursor: pointer; display: block; font-family: var(--pgn-font); }
+/* Thank-you actions: Call Now / Download Now / Get Directions */
+.pgn-popup__actions { display: grid; gap: 12px; margin: 0 0 8px; }
+.pgn-popup__actions:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; }
+.pgn-popup__action { align-items: center; background: #fff; border: 2px solid var(--pgn-purple); border-radius: var(--pgn-radius-pill); color: var(--pgn-purple); display: flex; gap: 10px; justify-content: center; padding: 12px 14px; text-align: left; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.pgn-popup__action:hover { background: var(--pgn-lavender); }
+.pgn-popup__action:active { transform: scale(.98); }
+.pgn-popup__action.is-primary { background: var(--pgn-purple); color: #fff; }
+.pgn-popup__action.is-primary:hover { background: var(--pgn-purple); opacity: .9; }
+.pgn-popup__action svg { flex-shrink: 0; }
+.pgn-popup__action span { display: flex; flex-direction: column; line-height: 1.25; }
+.pgn-popup__action strong { font-size: 14px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.pgn-popup__action small { font-size: 12px; font-weight: 500; opacity: .85; }
+.pgn-popup__action:focus-visible, .pgn-popup__done:focus-visible { outline: 3px solid var(--pgn-gold); outline-offset: 2px; }
+.pgn-popup__done { background: none; border: 0; color: var(--pgn-gray-600); cursor: pointer; font: 600 14px var(--pgn-font); margin-top: 8px; padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
+.pgn-popup__done:hover { color: var(--pgn-purple); }
+@media (max-width: 480px) { .pgn-popup__actions:has(> :nth-child(2)) { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .pgn-popup__box { padding: 36px 22px 28px; } .pgn-popup__title { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .pgn-popup__box { animation: none; } }
 

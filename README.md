@@ -62,6 +62,12 @@ source/             raw capture: page.html, 15 original CSS files, theme JS, CTA
 | Team | Speak With Our Team | Request a Callback | Request Callback |
 
 - After any form is submitted, the popup switches to a thank-you message for the chosen query. It greets the person by first name and includes their phone or email. Edit the wording in `QUERIES` in `js/main.js`.
+- The thank-you popup shows action buttons that depend on the query:
+  - **Book School Visit:** Get Directions (Google Maps, opens in a new tab) and Call Now
+  - **Enquire About Fee:** Download Now, which downloads `assets/docs/admission-fee-structure.pdf`
+  - **General Enquiry, Request a Callback, Enquire About Admission:** Call Now (`tel:08065745214`)
+- `assets/docs/admission-fee-structure.pdf` is a **placeholder**. pragyanam.school/fee-structure returns 404, so no official file was available. Replace it with the real PDF and keep the same file name.
+- The school's phone number, address and the PDF path are set in `SCHOOL`; the buttons are defined in `ACTIONS` (both in `js/main.js`).
 - `submitLead()` in `js/main.js` is a placeholder. Connect it to the client's HubSpot form and create a `query_type` dropdown property in HubSpot with the same 5 options.
 - The original 1:1 replica files are kept in `source/*.v1-replica.*`.
 

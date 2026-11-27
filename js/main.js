@@ -65,30 +65,70 @@
     });
   }
 
+  /* 4a. School contact + thank-you actions */
+  var SCHOOL = {
+    phone: '08065745214',
+    phoneLabel: '080 6574 5214',
+    address: 'Pragyanam School, Emerald Hills, Sector 65, Gurugram, Haryana 122018',
+    feePdf: 'assets/docs/admission-fee-structure.pdf'
+  };
+  var ICONS = {
+    call: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    directions: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
+  };
+  var ACTIONS = {
+    call: { label: 'Call Now', sub: SCHOOL.phoneLabel, href: 'tel:' + SCHOOL.phone },
+    download: { label: 'Download Now', sub: 'Admission Fee Structure (PDF)', href: SCHOOL.feePdf, download: 'Pragyanam-Admission-Fee-Structure.pdf' },
+    directions: { label: 'Get Directions', sub: 'Open in Google Maps', newTab: true,
+      href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(SCHOOL.address) }
+  };
+  function renderActions(list) {
+    var box = popup.querySelector('[data-ty-actions]');
+    box.innerHTML = '';
+    list.forEach(function (key, i) {
+      var a = ACTIONS[key], el = document.createElement('a');
+      el.className = 'pgn-popup__action' + (i === 0 ? ' is-primary' : '');
+      el.href = a.href;
+      el.setAttribute('data-action', key);
+      if (a.download) el.setAttribute('download', a.download);
+      if (a.newTab) { el.target = '_blank'; el.rel = 'noopener'; }
+      el.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[key] + '</svg><span><strong></strong><small></small></span>';
+      el.querySelector('strong').textContent = a.label;
+      el.querySelector('small').textContent = a.sub;
+      box.appendChild(el);
+    });
+  }
+
   /* 4. Query config: default submit label + thank-you copy for each dropdown option.
      {name}, {email}, {phone} are filled from the submitted form. */
   var QUERIES = {
     'Book School Visit': {
+      actions: ['directions', 'call'],
       submit: 'Book My Visit',
       title: 'Your school visit request is in!',
       message: 'Our admissions team will call you on {phone} to confirm a date and time that suits you.'
     },
     'Enquire About Fee': {
+      actions: ['download'],
       submit: 'Get Fee Structure',
       title: 'Fee details are on the way',
       message: 'We will share the current fee structure at {email}. Take admission now and your fees stay the same for the next 3 years.'
     },
     'General Enquiry': {
+      actions: ['call'],
       submit: 'Send Enquiry',
       title: 'We have received your enquiry',
       message: 'Our team will get back to you at {email} shortly.'
     },
     'Request a Callback': {
+      actions: ['call'],
       submit: 'Request Callback',
       title: 'We will call you back soon',
       message: 'An admissions counsellor will call you on {phone} shortly.'
     },
     'Enquire About Admission': {
+      actions: ['call'],
       submit: 'Submit Enquiry',
       title: 'Admission enquiry received',
       message: 'Our admissions counsellor will contact you at {phone} with seat availability and next steps for Nursery to Grade 12.'
@@ -142,9 +182,11 @@
     popup.querySelector('[data-ty-title]').textContent = q.title;
     popup.querySelector('[data-ty-message]').textContent = fill(q.message, data);
     popup.querySelector('[data-ty-query]').textContent = data.query;
+    renderActions(q.actions || ['call']);
     showState('thanks');
     if (popup.hidden) openPopup();
-    popup.querySelector('.pgn-popup__done').focus();
+    var firstAction = popup.querySelector('.pgn-popup__action');
+    (firstAction || popup.querySelector('.pgn-popup__done')).focus();
   }
 
   document.querySelectorAll('[data-open-popup]').forEach(function (a) {
